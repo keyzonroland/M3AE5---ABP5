@@ -1,0 +1,31 @@
+{
+  "name": "bootstrap5-sass-project",
+  "version": "1.0.0",
+  "description": "Proyecto con Bootstrap 5 y SASS - ABP5",
+  "main": "assets/index.html",
+  "scripts": {
+    "sass": "sass assets/css/scss/main.scss assets/css/main.css",
+    "sass-watch": "sass --watch assets/css/scss/main.scss:assets/css/main.css",
+    "build": "npm run sass",
+    "dev": "npm run sass-watch",
+    "serve": "live-server assets/",
+    "start": "npm run build && npm run serve"
+  },
+  "keywords": [
+    "bootstrap5",
+    "sass",
+    "responsive",
+    "frontend",
+    "css",
+    "javascript"
+  ],
+  "author": "ABP5 Student",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.69.0",
+    "live-server": "^1.2.2"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.0"
+  }
+}

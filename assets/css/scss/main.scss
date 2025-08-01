@@ -1,0 +1,306 @@
+// ===========================
+// MAIN SASS FILE
+// ===========================
+
+// Importar archivos SASS
+@import 'variables';
+@import 'mixins';
+
+// ===========================
+// ESTILOS GLOBALES
+// ===========================
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-primary;
+  line-height: 1.6;
+  color: $custom-dark-gray;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 500;
+}
+
+// ===========================
+// CONTENEDOR PRINCIPAL
+// ===========================
+
+.main-container {
+  width: $main-container-width;
+  @include center-horizontal;
+  @include padding($main-container-padding);
+  @include margin($main-container-margin);
+  border: $main-container-border;
+  @include border-radius($border-radius-lg);
+  @include box-shadow($shadow-sm);
+  min-height: calc(100vh - 4rem);
+  
+  // Responsividad del contenedor principal
+  @include media-breakpoint-down(md) {
+    width: 95%;
+    @include padding($spacing-md);
+    @include margin($spacing-sm auto);
+  }
+  
+  @include media-breakpoint-down(sm) {
+    width: 98%;
+    @include padding($spacing-sm);
+    @include margin($spacing-xs auto);
+  }
+}
+
+// ===========================
+// NAVBAR PERSONALIZADA
+// ===========================
+
+.navbar {
+  @include margin(0 0 $spacing-lg 0);
+  @include border-radius($border-radius-md);
+  @include box-shadow($shadow-sm);
+  
+  .navbar-brand {
+    font-weight: bold;
+    font-size: $font-size-xl;
+    color: $custom-green !important;
+  }
+  
+  .nav-link {
+    @include transition(color);
+    font-weight: 500;
+    
+    &:hover {
+      color: $custom-green !important;
+    }
+    
+    &.active {
+      color: $custom-green !important;
+      font-weight: bold;
+    }
+  }
+}
+
+// ===========================
+// SECCIÓN HERO
+// ===========================
+
+.hero-section {
+  @include gradient($custom-green, darken($custom-green, 15%));
+  text-align: center;
+  @include margin(0 0 $spacing-xl 0);
+  
+  h1 {
+    font-weight: bold;
+    @include margin(0 0 $spacing-md 0);
+  }
+  
+  .lead {
+    font-size: $font-size-lg;
+    @include margin(0 0 $spacing-lg 0);
+  }
+}
+
+// ===========================
+// TARJETAS PERSONALIZADAS
+// ===========================
+
+.custom-card {
+  @include custom-card();
+  @include margin(0 0 $spacing-lg 0);
+  
+  .card-body {
+    @include padding($spacing-lg);
+  }
+  
+  .card-title {
+    color: $custom-blue;
+    font-weight: bold;
+    @include margin(0 0 $spacing-md 0);
+  }
+  
+  .card-text {
+    color: $secondary-color;
+    line-height: 1.7;
+    @include margin(0 0 $spacing-md 0);
+  }
+}
+
+// ===========================
+// BOTONES PERSONALIZADOS
+// ===========================
+
+.custom-btn {
+  @include custom-button($custom-blue);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  @include padding($spacing-sm $spacing-lg);
+  
+  &.btn-lg {
+    @include padding($spacing-md $spacing-xl);
+    font-size: $font-size-lg;
+  }
+  
+  &.btn-light {
+    @include custom-button($light-color, $custom-blue);
+  }
+}
+
+// ===========================
+// CONTENIDO PRINCIPAL
+// ===========================
+
+main {
+  .row {
+    @include margin(0 0 $spacing-lg 0);
+  }
+  
+  h2 {
+    color: $custom-blue;
+    font-weight: bold;
+    @include margin(0 0 $spacing-md 0);
+    border-bottom: 2px solid $custom-blue;
+    @include padding(0 0 $spacing-sm 0);
+  }
+  
+  h3 {
+    color: $custom-dark-gray;
+    font-weight: 600;
+    @include margin(0 0 $spacing-sm 0);
+  }
+  
+  p {
+    line-height: 1.7;
+    @include margin(0 0 $spacing-md 0);
+    color: $secondary-color;
+  }
+}
+
+// ===========================
+// BARRA LATERAL
+// ===========================
+
+.sidebar-content {
+  @include border-radius($border-radius-md);
+  @include box-shadow($shadow-sm);
+  
+  h3 {
+    color: $custom-blue;
+    border-bottom: 1px solid $border-color;
+    @include padding(0 0 $spacing-sm 0);
+  }
+  
+  ul {
+    @include margin($spacing-md 0 0 0);
+    
+    li {
+      @include margin(0 0 $spacing-sm 0);
+      
+      a {
+        color: $custom-blue;
+        @include transition(color);
+        
+        &:hover {
+          color: darken($custom-blue, 15%);
+        }
+      }
+    }
+  }
+}
+
+// ===========================
+// FOOTER
+// ===========================
+
+.footer {
+  @include margin($spacing-xl 0 0 0);
+  @include border-radius($border-radius-md);
+  
+  p {
+    margin: 0;
+    color: $light-color;
+  }
+  
+  @include media-breakpoint-down(sm) {
+    text-align: center;
+    
+    .col-md-6 {
+      text-align: center !important;
+    }
+  }
+}
+
+// ===========================
+// RESPONSIVIDAD ADICIONAL
+// ===========================
+
+// Tablets
+@include media-breakpoint-down(md) {
+  .hero-section {
+    @include padding($spacing-lg);
+    
+    h1 {
+      font-size: 2rem;
+    }
+    
+    .lead {
+      font-size: $font-size-base;
+    }
+  }
+  
+  .custom-card {
+    @include margin(0 0 $spacing-md 0);
+  }
+}
+
+// Móviles
+@include media-breakpoint-down(sm) {
+  .hero-section {
+    @include padding($spacing-md);
+    
+    h1 {
+      font-size: 1.5rem;
+    }
+    
+    .custom-btn.btn-lg {
+      @include padding($spacing-sm $spacing-lg);
+      font-size: $font-size-base;
+    }
+  }
+  
+  .navbar {
+    @include margin(0 0 $spacing-md 0);
+  }
+  
+  main {
+    .row {
+      @include margin(0 0 $spacing-md 0);
+    }
+  }
+}
+
+// ===========================
+// UTILIDADES ADICIONALES
+// ===========================
+
+.text-gradient {
+  @include gradient($custom-blue, darken($custom-blue, 20%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hover-lift {
+  @include transition(transform);
+  
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.custom-shadow {
+  @include box-shadow($shadow-lg);
+}
